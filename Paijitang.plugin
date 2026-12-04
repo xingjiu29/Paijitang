@@ -7,15 +7,14 @@
 
 [Rule]
 DOMAIN-SUFFIX,bi-log.aihuishou.com,REJECT
-DOMAIN-SUFFIX,ahs-sentry.aihuishou.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new/i then reject_dict({"code":200,"resultMessage":"","data":[]})
-request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/notice\/content/i then reject_dict({"code":200,"resultMessage":"","data":[]})
-request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail/i then reject_dict({"code":200,"resultMessage":"","data":{}})
+request if ${url} ~= /^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/notice\/content/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home/i then response.json.delete(["data.seller", "data.buyer"])
-request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail/i then reject_dict({"code":200,"resultMessage":"","data":{}})
-request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid/i then reject_dict({"code":200,"resultMessage":"","data":[]})
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid/i then reject_dict(200)
 
 [MitM]
-hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com, opt-app.oss-cn-hangzhou.aliyuncs.com
+hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com
