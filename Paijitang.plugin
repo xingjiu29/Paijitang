@@ -17,4 +17,4 @@ request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activit
 request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid/i then reject_dict(200)
 
 [MitM]
-hostname = %APPEND% sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com
+hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com
